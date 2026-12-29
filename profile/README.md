@@ -2,57 +2,103 @@
 
 Reference add-ons, blueprints, and community extensions for [Railgrid](https://github.com/railgrid/railgrid).
 
-Railgrid lets every organization shape its own agent-first platform—bringing internal tools, third-party SaaS connectors, and governed AI workflows into isolated workspaces under one control plane, one RBAC model, and one MCP endpoint.
+Railgrid lets every organization shape its own agent-first platform—bringing internal tools, third-party SaaS connectors, wholesale standalone engines, and governed AI workflows into isolated workspaces under one control plane, one RBAC model, and one MCP endpoint.
 
-Every repository here is a standalone, runnable Railgrid add-on started from [`railgrid/scaffold-addon`](https://github.com/railgrid/scaffold-addon)—complete with CRDs, watch-driven reconcilers, scoped verbs, federated MCP tools, and native Console pages.
+Every repository here is a standalone, runnable Railgrid add-on started from [`railgrid/scaffold-addon`](https://github.com/railgrid/scaffold-addon)—complete with CRDs, watch-driven reconcilers, workspace-isolated Postgres (`FORCE ROW LEVEL SECURITY`), scoped verbs, federated MCP tools, and native Violet Circuit Console pages.
 
 > [!IMPORTANT]
 > **Reference & community software — no commercial SLA.**
-> Repositories in `railgrid-contrib` are Apache 2.0 reference implementations and community extensions, not commercially supported Railgrid add-ons. Fork them, import them into your Railgrid workspace, and make them your own. For core platform issues or commercial support, see [railgrid/railgrid](https://github.com/railgrid/railgrid) and [railgrid.ai](https://railgrid.ai).
+> Repositories in `railgrid-contrib` are Apache 2.0 reference implementations and community extensions, not commercially supported Railgrid add-ons. Most repositories are currently in **Private preview** while the catalog is finalized. For core platform issues or commercial support, see [railgrid/railgrid](https://github.com/railgrid/railgrid) and [railgrid.ai](https://railgrid.ai).
+
+---
+
+## Taxonomy: SaaS Killer vs SaaS Bridge
+
+| Category | Definition | External Credentials Required? |
+|---|---|---|
+| **SaaS Killer** | Wholesale standalone engines built natively on Railgrid CRDs, workspace Postgres RLS, reconcilers, Console UI, and MCP tools—replacing third-party SaaS tools outright. | **No** (zero external SaaS keys) |
+| **SaaS Bridge** | Connectors & operational wrappers around existing external SaaS APIs, keeping credentials safely inside workspace `Secret`s with human-in-the-loop approvals and mock/demo modes. | Optional (demo/mock mode included) |
 
 ---
 
 ## Built with Railgrid
 
-Most add-ons in this organization are **built inside Railgrid itself** using Railgrid's Add-on Projects (`addon`, `addon-database`, and `addon-backend` templates) and the built-in `build-addon` workflow.
-
-Look for the badge on each repository:
+Every add-on in this organization includes:
+- **Cluster-scoped CRDs & watch-driven reconcilers** with finalizer cleanup and exact integer-math status rollups.
+- **Forced workspace-level Postgres RLS** (`workspace text NOT NULL` + `railgrid_workspace` policy) verified against a real non-superuser Postgres role with `-race`.
+- **RBAC-gated verbs, read endpoints, and MCP tools** (`call.Allowed` on every handler).
+- **Native Violet Circuit Console UI** (Light & Dark themes, verified via Playwright across `1440x900` and `1280x800`).
 
 ![Built with Railgrid](https://img.shields.io/badge/Built%20with-Railgrid-111827?style=flat-square) ![Reference Add-on](https://img.shields.io/badge/Status-Reference%20Blueprint-4B5563?style=flat-square) ![No Commercial SLA](https://img.shields.io/badge/Support-Community%20%2F%20Fork%20%26%20Own-6B7280?style=flat-square)
 
-Each add-on repository includes:
-- **`SPEC.md`** — the exact prompt / specification used to generate and iterate on the add-on inside Railgrid.
-- **Working Console UI + MCP tools + CRDs** — ready to run live in a workspace.
-- **`--mock` / demo mode** (where an external SaaS is involved) — so you can try the full experience in `railgrid local up` without third-party credentials.
+---
+
+## Add-on Catalog (34 Reference Add-ons)
+
+### SaaS Killers — Wholesale Standalone Engines (27 repos)
+*Zero external SaaS dependencies or API keys required. Drop into a workspace and replace the underlying SaaS tool wholesale.*
+
+#### Wave 4 — Revenue, Support & Reliability
+| Add-on | Replaces | What it does | Status |
+|---|---|---|---|
+| `addon-crm` | HubSpot / Attio | Accounts, contacts, deals, Kanban pipeline, weighted forecast & activity timeline *(live in `railgrid-dev`)* | Private preview |
+| `addon-helpdesk` | Zendesk / Intercom | Ticket queue, SLA timers, macros, internal notes, canned replies & CSAT tracking *(live in `railgrid-dev`)* | Private preview |
+| `addon-statuspage` | Statuspage.io / Instatus | Service components, incident updates, maintenance windows & subscriber notifications | Private preview |
+| `addon-feedback-board` | Canny / Linear Asks | Feature requests, upvotes, duplicate merging, roadmap states & release linking | Private preview |
+| `addon-uptime` | BetterStack / Pingdom | Probe definitions, uptime history, response-time percentiles & alert windows | Private preview |
+
+#### Wave 5 — Operations, Finance & Growth
+| Add-on | Replaces | What it does | Status |
+|---|---|---|---|
+| `addon-forms` | Typeform / Tally | Drag-free form builder, conditional fields, submission ledger & summary analytics | Private preview |
+| `addon-expenses` | Expensify / Ramp | Expense reports, policy violation rules, approval workflows & integer-cents reimbursement ledger | Private preview |
+| `addon-contracts` | DocuSign / Ironclad | Contract lifecycle, signature audit trail with SHA-256 tamper chain & renewal alerts | Private preview |
+| `addon-experiments` | Statsig / Optimizely | Feature experiments, SHA-256 deterministic bucketing, z-test/Wald CI & SRM detection | Private preview |
+| `addon-go-links` | Golinks.io / Trotto | Internal shortlinks, collections, click analytics & safe redirect validation | Private preview |
+
+#### Wave 6 — Alignment, Knowledge & Workflow
+| Add-on | Replaces | What it does | Status |
+|---|---|---|---|
+| `addon-changelog` | Beamer / Headway | Release notes, categorized feed, draft/publish lifecycle & reader reactions | Private preview |
+| `addon-okrs` | Lattice / Ally | Cycles, nested objectives & key results, weighted `big.Int` rollups & expected-pace tracking | Private preview |
+| `addon-wiki` | Notion / Confluence | Spaces, versioned docs, `tsvector` + GIN full-text search, backlinks & LCS line diffs | Private preview |
+| `addon-surveys` | Delighted / Typeform NPS | NPS/CSAT/CES campaigns, histogram, segment breakdowns, theme tags & RFC-4180 CSV export | Private preview |
+| `addon-approvals` | Internal Slack Approvals | Multi-stage quorum approval engine, duplicate-vote rejection, SLA breach watch & audit log | Private preview |
+| `addon-scheduler` | Calendly / Cal.com | Availability schedules, IANA timezone slot generation, buffers & advisory-lock double-booking prevention | Private preview |
+
+#### Wave 7 — Back-Office, IT, People & Operations
+| Add-on | Replaces | What it does | Status |
+|---|---|---|---|
+| `addon-invoicing` | Stripe Invoicing / QuickBooks | Customer accounts, integer-cents invoices, half-up tax, partial payments & A/R aging buckets | Private preview |
+| `addon-assets` | Snipe-IT / Kandji / Torii | Hardware & SaaS license inventory, `big.Int` straight-line depreciation, seat capacity locks & warranty watch | Private preview |
+| `addon-runbooks` | FireHydrant / PagerDuty Process | Interactive step-by-step runbook execution console, approval gates, rollback notes & SLA variance | Private preview |
+| `addon-standups` | Geekbot / Range | Async team check-ins, IANA TZ streaks, mood trends, blocker radar & Markdown/CSV digests | Private preview |
+| `addon-vendors` | Vanta Vendor Risk / Tropic | SaaS vendor spend rollups, deterministic 0–100 risk score, SOC2/DPA watchlist & security assessments | Private preview |
+| `addon-onboarding` | Rippling / Enboarder | Employee & customer onboarding playbooks, phased checklists, overdue radar & cross-journey task queue | Private preview |
+| `addon-recruiting` | Greenhouse / Ashby | Job openings, candidate pipeline funnel, stage stepper & duplicate-guarded structured scorecards | Private preview |
+
+#### Earlier Platform-Agnostic Standalone Add-ons (Waves 2–3)
+| Add-on | What it does | Status |
+|---|---|---|
+| `addon-analytics` | Platform-agnostic event ingestion, funnels, retention cohorts & queryable rollups | Private preview |
+| `addon-observability` | Structured logs, metrics & alert triage without tying to a single APM vendor | Private preview |
+| `addon-webhook-router` | Inbound webhook verification, routing rules, retry queue & delivery inspection | Private preview |
+| `addon-error-triage` | Exception grouping, fingerprint deduplication, regression watch & assignment workflows | Private preview |
 
 ---
 
-## Add-on Gallery
+### SaaS Bridges & Reference Operational Add-ons (7 repos)
+*Platform wrappers, governance primitives, and external system bridges (with mock/demo modes where external systems apply).*
 
-### Internal Company Apps
-*Zero external SaaS required—examples of replacing spreadsheets, Slack bots, and internal portals with workspace-native add-ons.*
-
-| Add-on | What it does | Template | Key Patterns | Status |
-|---|---|---|---|---|
-| `addon-rfcs` | Architecture Decision Records & RFCs with review lifecycle and MCP retrieval for coding agents | `addon` | Workflow CRDs, status verbs, MCP search | Planned |
-| `addon-access-broker` | Time-bounded JIT access requests with human approval and automatic expiry | `addon` | TTL reconciler, RBAC approval verb | Planned |
-| `addon-service-catalog` | Lightweight service catalog, ownership, and scorecards | `addon-backend` | Cross-addon `Uses`, derived Postgres views | Planned |
-
-### Enterprise SaaS & Operations
-*Familiar external tools wrapped behind workspace `Secret`s (no API keys on laptops) and human-in-the-loop Console UIs.*
-
-| Add-on | What it does | Template | Key Patterns | Status |
-|---|---|---|---|---|
-| `addon-stripe-ops` | Subscription/invoice inspector with human-approved refund requests | `addon-database` | Workspace `Secret`, approval-gated verb, mock mode | Planned |
-| `addon-oncall` | Incident timeline, escalation verbs, and agent-assisted triage | `addon-backend` | Webhook intake, `Uses` (`edges`, `code`), mock mode | Planned |
-
-### Research, GTM & Creative
-*Agent-first workflows beyond infrastructure and engineering.*
-
-| Add-on | What it does | Template | Key Patterns | Status |
-|---|---|---|---|---|
-| `addon-market-radar` | Tracks competitor changelogs, docs, and RSS feeds with scheduled diff digests | `addon-backend` | Periodic reconciler, Postgres history, scheduled agent | Planned |
-| `addon-media-studio` | Team-governed generative image/audio/video studio with prompt lineage and gallery UI | `addon-database` | Blob storage, async job reconciler, gallery UI | Planned |
+| Add-on | Category | What it does | Status |
+|---|---|---|---|
+| `addon-k8s-access` | Governance Bridge | Time-bounded JIT Kubernetes access requests with human approval & automatic expiry *(live in `railgrid-dev`)* | Private preview |
+| `addon-stripe-ops` | SaaS Bridge | Subscription/invoice inspector with human-approved refund workflows *(live in `railgrid-dev`)* | Private preview |
+| `addon-market-radar` | Research Agent | Competitor changelog, docs & RSS tracker with diff history *(live in `railgrid-dev`)* | Private preview |
+| `addon-flags` | DevOps Engine | Feature flag registry, targeting rules & staged rollout tracking | Private preview |
+| `addon-cert-watch` | Security Bridge | TLS certificate expiry monitoring, chain inspection & renewal alerts | Private preview |
+| `addon-release-gates` | Delivery Governance | Change-freeze windows, pre-release checklists & promotion gates | Private preview |
+| `addon-oncall` | Incident Bridge | On-call schedules, escalation policies, shifts & incident handoffs | Private preview |
 
 ---
 
@@ -60,8 +106,8 @@ Each add-on repository includes:
 
 Every add-on repository is configured as a standalone Railgrid Add-on Project (1 repo = 1 add-on):
 
-1. **Fork & customize inside Railgrid (recommended):** Click **Use this template** on any `addon-*` repo, import it into your Railgrid workspace as an Add-on Project, and iterate with the live development add-on and Console preview.
-2. **Run as a `PlatformAddon`:** Point a `PlatformAddon` (`spec.custom`) at the repository's published image (`ghcr.io/railgrid-contrib/addon-<name>/addon:sha-<commit>`) to try it in your own cluster or `railgrid local up`.
+1. **Fork & customize inside Railgrid (recommended):** Import any `addon-*` repo into your Railgrid workspace as an Add-on Project and iterate with the live development add-on and Console preview.
+2. **Run as a `PlatformAddon`:** Point a `PlatformAddon` (`spec.custom`) at the repository's published image (`ghcr.io/railgrid-contrib/addon-<name>/addon:sha-<commit>`) in your own cluster or `railgrid local up`.
 3. **Start from scratch:** Use [`railgrid/scaffold-addon`](https://github.com/railgrid/scaffold-addon) or create a new Add-on Project directly in the Railgrid Console.
 
 ---
