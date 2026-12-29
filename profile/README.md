@@ -33,9 +33,9 @@ Every add-on in this organization includes:
 
 ---
 
-## Add-on Catalog (34 Reference Add-ons)
+## Add-on Catalog (35 Reference Add-ons)
 
-### SaaS Killers — Wholesale Standalone Engines (27 repos)
+### SaaS Killers — Wholesale Standalone Engines (28 repos)
 *Zero external SaaS dependencies or API keys required. Drop into a workspace and replace the underlying SaaS tool wholesale.*
 
 #### Wave 4 — Revenue, Support & Reliability
@@ -76,6 +76,7 @@ Every add-on in this organization includes:
 | `addon-vendors` | Vanta Vendor Risk / Tropic | SaaS vendor spend rollups, deterministic 0–100 risk score, SOC2/DPA watchlist & security assessments | Private preview |
 | `addon-onboarding` | Rippling / Enboarder | Employee & customer onboarding playbooks, phased checklists, overdue radar & cross-journey task queue | Private preview |
 | `addon-recruiting` | Greenhouse / Ashby | Job openings, candidate pipeline funnel, stage stepper & duplicate-guarded structured scorecards | Private preview |
+| `addon-timeoff` | Gusto / BambooHR / Calamari | Leave policies, integer-hour balances, immutable ledger, overlap/overdraft guards & team OOO calendar | Private preview |
 
 #### Earlier Platform-Agnostic Standalone Add-ons (Waves 2–3)
 | Add-on | What it does | Status |
