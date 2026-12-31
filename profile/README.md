@@ -12,15 +12,6 @@ Every repository here is a standalone, runnable Railgrid add-on started from [`r
 
 ---
 
-## Taxonomy: SaaS Killer vs SaaS Bridge
-
-| Category | Definition | External Credentials Required? |
-|---|---|---|
-| **SaaS Killer** | Wholesale standalone engines built natively on Railgrid CRDs, workspace Postgres RLS, reconcilers, Console UI, and MCP tools—replacing third-party SaaS tools outright. | **No** (zero external SaaS keys) |
-| **SaaS Bridge** | Connectors & operational wrappers around existing external SaaS APIs, keeping credentials safely inside workspace `Secret`s with human-in-the-loop approvals and mock/demo modes. | Optional (demo/mock mode included) |
-
----
-
 ## Built with Railgrid
 
 Every add-on in this organization includes:
