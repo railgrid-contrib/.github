@@ -26,7 +26,7 @@ Every add-on in this organization includes:
 
 ## Add-on Catalog (35 Reference Add-ons)
 
-### SaaS Killers — Wholesale Standalone Engines (28 repos)
+### Wholesale Standalone Engines (28 repos)
 *Zero external SaaS dependencies or API keys required. Drop into a workspace and replace the underlying SaaS tool wholesale.*
 
 #### Wave 4 — Revenue, Support & Reliability
